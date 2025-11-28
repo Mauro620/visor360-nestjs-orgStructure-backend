@@ -1,0 +1,22 @@
+# Desarrollo con hot-reload
+FROM node:20-alpine AS development
+
+# Install dependencies for native packages
+RUN apk add --no-cache python3 make g++
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install all dependencies (including dev)
+RUN npm install
+
+# Copy source code
+COPY . .
+
+# Expose port
+EXPOSE 3001
+
+# Start in development mode with hot-reload
+CMD ["npm", "run", "start:dev"]

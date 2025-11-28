@@ -1,0 +1,146 @@
+# ========================================
+# ENTORNO DE DESARROLLO LOCAL
+# PostgreSQL en contenedor para desarrollo
+# ========================================
+
+services:
+  # PostgreSQL Database (SOLO DESARROLLO LOCAL)
+  postgres:
+    image: postgres:15-alpine
+    container_name: orgstructure-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: visor360_orgstructure
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_dev_password
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d visor360_orgstructure" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - orgstructure-network
+
+  # NestJS Application (DESARROLLO con Hot-Reload)
+  app-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: orgstructure-app-dev
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      API_PREFIX: api/v1
+      # Conexión a PostgreSQL local en Docker
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASS: postgres_dev_password
+      DB_NAME: visor360_orgstructure
+      DB_SCHEMA: orgstructure
+      LOG_LEVEL: debug
+      CORS_ORIGIN: http://localhost:4200
+    volumes:
+      - ./src:/app/src
+      - ./test:/app/test
+      - ./docker-entrypoint.sh:/app/docker-entrypoint.sh
+      - /app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - orgstructure-network
+    command: sh /app/docker-entrypoint.sh
+
+  # SonarQube para Análisis de Calidad (OPCIONAL - profile: testing)
+  sonarqube:
+    image: sonarqube:10-community
+    container_name: orgstructure-sonarqube
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+      SONAR_JDBC_URL: jdbc:postgresql://postgres:5432/sonarqube
+      SONAR_JDBC_USERNAME: postgres
+      SONAR_JDBC_PASSWORD: postgres_dev_password
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_extensions:/opt/sonarqube/extensions
+      - sonarqube_logs:/opt/sonarqube/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - orgstructure-network
+    profiles:
+      - testing
+
+  # pgAdmin para Gestión de BD (OPCIONAL - profile: tools)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: orgstructure-pgadmin
+    restart: unless-stopped
+    ports:
+      - "5050:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@visor360.local
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    networks:
+      - orgstructure-network
+    profiles:
+      - tools
+
+volumes:
+  postgres_data:
+    driver: local
+  sonarqube_data:
+    driver: local
+  sonarqube_extensions:
+    driver: local
+  sonarqube_logs:
+    driver: local
+  pgadmin_data:
+    driver: local
+
+networks:
+  orgstructure-network:
+    driver: bridge
+
+# ========================================
+# NOTAS PARA PRODUCCIÓN:
+# ========================================
+#
+# En producción NO usar este docker-compose.
+# Solo usar el Dockerfile para construir la imagen.
+#
+# La base de datos será Azure Database for PostgreSQL.
+# Variables de entorno para producción:
+#
+# DB_HOST=<azure-postgres-server>.postgres.database.azure.com
+# DB_PORT=5432
+# DB_USER=<admin-user>@<azure-postgres-server>
+# DB_PASS=<azure-password>
+# DB_NAME=visor360_orgstructure
+# DB_SCHEMA=orgstructure
+#
+# Despliegue en Azure:
+# 1. Build: docker build -t orgstructure-service .
+# 2. Tag: docker tag orgstructure-service <registry>.azurecr.io/orgstructure-service:latest
+# 3. Push: docker push <registry>.azurecr.io/orgstructure-service:latest
+# 4. Deploy en Azure Container Instances o App Service
+# ========================================
