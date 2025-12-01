@@ -9,11 +9,11 @@ import { UserReference } from '../../entities/user-reference.entity';
 export class FunctionalRolesService {
     constructor(
         @InjectRepository(FunctionalRole)
-        private rolesRepository: Repository<FunctionalRole>,
+        private readonly rolesRepository: Repository<FunctionalRole>,
         @InjectRepository(UserFunctionalRole)
-        private userRolesRepository: Repository<UserFunctionalRole>,
+        private readonly userRolesRepository: Repository<UserFunctionalRole>,
         @InjectRepository(UserReference)
-        private userReferenceRepository: Repository<UserReference>,
+        private readonly userReferenceRepository: Repository<UserReference>,
     ) { }
 
     async findAll(): Promise<FunctionalRole[]> {

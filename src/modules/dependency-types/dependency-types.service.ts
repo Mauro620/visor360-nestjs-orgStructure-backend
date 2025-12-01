@@ -7,7 +7,7 @@ import { DependencyType } from '../../entities/dependency-type.entity';
 export class DependencyTypesService {
     constructor(
         @InjectRepository(DependencyType)
-        private dependencyTypesRepository: Repository<DependencyType>,
+        private readonly dependencyTypesRepository: Repository<DependencyType>,
     ) { }
 
     async findAll(): Promise<DependencyType[]> {

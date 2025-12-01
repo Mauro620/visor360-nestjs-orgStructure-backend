@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="58" failures="5" errors="0" time="18.832">
+  <testsuite name="FunctionalRolesService" errors="0" failures="0" skipped="0" timestamp="2025-12-01T14:22:01" time="12.626" tests="11">
+    <testcase classname="FunctionalRolesService should be defined" name="FunctionalRolesService should be defined" time="0.123">
+    </testcase>
+    <testcase classname="FunctionalRolesService findAll debe retornar todos los roles funcionales" name="FunctionalRolesService findAll debe retornar todos los roles funcionales" time="0.008">
+    </testcase>
+    <testcase classname="FunctionalRolesService findAll debe retornar array vacío si no hay roles" name="FunctionalRolesService findAll debe retornar array vacío si no hay roles" time="0.007">
+    </testcase>
+    <testcase classname="FunctionalRolesService assignRoleToUser debe asignar rol a usuario exitosamente" name="FunctionalRolesService assignRoleToUser debe asignar rol a usuario exitosamente" time="0.008">
+    </testcase>
+    <testcase classname="FunctionalRolesService assignRoleToUser debe lanzar NotFoundException si el rol no existe" name="FunctionalRolesService assignRoleToUser debe lanzar NotFoundException si el rol no existe" time="0.046">
+    </testcase>
+    <testcase classname="FunctionalRolesService assignRoleToUser debe lanzar NotFoundException si el usuario no existe en referencias locales" name="FunctionalRolesService assignRoleToUser debe lanzar NotFoundException si el usuario no existe en referencias locales" time="0.006">
+    </testcase>
+    <testcase classname="FunctionalRolesService assignRoleToUser debe lanzar ConflictException si el usuario ya tiene el rol asignado" name="FunctionalRolesService assignRoleToUser debe lanzar ConflictException si el usuario ya tiene el rol asignado" time="0.005">
+    </testcase>
+    <testcase classname="FunctionalRolesService revokeRoleFromUser debe revocar rol de usuario exitosamente" name="FunctionalRolesService revokeRoleFromUser debe revocar rol de usuario exitosamente" time="0.005">
+    </testcase>
+    <testcase classname="FunctionalRolesService revokeRoleFromUser debe lanzar NotFoundException si la asignación no existe" name="FunctionalRolesService revokeRoleFromUser debe lanzar NotFoundException si la asignación no existe" time="0.007">
+    </testcase>
+    <testcase classname="FunctionalRolesService findUsersByRole debe retornar usuarios con un rol específico" name="FunctionalRolesService findUsersByRole debe retornar usuarios con un rol específico" time="0.005">
+    </testcase>
+    <testcase classname="FunctionalRolesService findUsersByRole debe retornar array vacío si no hay usuarios con ese rol" name="FunctionalRolesService findUsersByRole debe retornar array vacío si no hay usuarios con ese rol" time="0.007">
+    </testcase>
+  </testsuite>
+  <testsuite name="DependencyTypesController" errors="0" failures="0" skipped="0" timestamp="2025-12-01T14:22:01" time="13.041" tests="3">
+    <testcase classname="DependencyTypesController should be defined" name="DependencyTypesController should be defined" time="0.042">
+    </testcase>
+    <testcase classname="DependencyTypesController findAll debe retornar todos los tipos de dependencia" name="DependencyTypesController findAll debe retornar todos los tipos de dependencia" time="0.006">
+    </testcase>
+    <testcase classname="DependencyTypesController findAll debe retornar array vacío si no hay tipos" name="DependencyTypesController findAll debe retornar array vacío si no hay tipos" time="0.005">
+    </testcase>
+  </testsuite>
+  <testsuite name="AssignmentsService" errors="0" failures="4" skipped="0" timestamp="2025-12-01T14:22:01" time="13.255" tests="12">
+    <testcase classname="AssignmentsService should be defined" name="AssignmentsService should be defined" time="0.042">
+    </testcase>
+    <testcase classname="AssignmentsService transferUser debe trasladar usuario cerrando asignación anterior y creando nueva" name="AssignmentsService transferUser debe trasladar usuario cerrando asignación anterior y creando nueva" time="0.01">
+    </testcase>
+    <testcase classname="AssignmentsService transferUser debe crear primera asignación si no existe asignación activa" name="AssignmentsService transferUser debe crear primera asignación si no existe asignación activa" time="0.006">
+    </testcase>
+    <testcase classname="AssignmentsService transferUser debe crear referencia de usuario si no existe" name="AssignmentsService transferUser debe crear referencia de usuario si no existe" time="0.005">
+    </testcase>
+    <testcase classname="AssignmentsService transferUser debe lanzar NotFoundException si la unidad no existe" name="AssignmentsService transferUser debe lanzar NotFoundException si la unidad no existe" time="0.056">
+    </testcase>
+    <testcase classname="AssignmentsService transferUser debe lanzar NotFoundException si el cargo no existe" name="AssignmentsService transferUser debe lanzar NotFoundException si el cargo no existe" time="0.022">
+    </testcase>
+    <testcase classname="AssignmentsService getCurrentContext debe retornar contexto actual del usuario en menos de 50ms" name="AssignmentsService getCurrentContext debe retornar contexto actual del usuario en menos de 50ms" time="0.014">
+      <failure>Error: expect(received).toEqual(expected) // deep equality
+
+Expected: {&quot;is_unit_head&quot;: false, &quot;position_name&quot;: &quot;Coordinador&quot;, &quot;unit_id&quot;: &quot;unit-uuid&quot;, &quot;unit_name&quot;: &quot;Dirección General&quot;}
+Received: null
+    at Object.&lt;anonymous&gt; (/home/celis/Projects/visor360_3.0/services/orgStructure_service/src/modules/assignments/assignments.service.spec.ts:223:28)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)</failure>
+    </testcase>
+    <testcase classname="AssignmentsService getCurrentContext debe retornar null si no hay asignación activa" name="AssignmentsService getCurrentContext debe retornar null si no hay asignación activa" time="0.006">
+    </testcase>
+    <testcase classname="AssignmentsService getUserHistory debe retornar historial completo sin fecha" name="AssignmentsService getUserHistory debe retornar historial completo sin fecha" time="0.025">
+      <failure>Error: expect(received).toEqual(expected) // deep equality
+
+Expected: [{&quot;end_date&quot;: null, &quot;id&quot;: &quot;a2&quot;, &quot;start_date&quot;: 2024-06-01T00:00:00.000Z, &quot;user_id&quot;: &quot;user-uuid&quot;}, {&quot;end_date&quot;: 2024-05-31T00:00:00.000Z, &quot;id&quot;: &quot;a1&quot;, &quot;start_date&quot;: 2024-01-01T00:00:00.000Z, &quot;user_id&quot;: &quot;user-uuid&quot;}]
+Received: undefined
+    at Object.&lt;anonymous&gt; (/home/celis/Projects/visor360_3.0/services/orgStructure_service/src/modules/assignments/assignments.service.spec.ts:271:28)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)</failure>
+    </testcase>
+    <testcase classname="AssignmentsService getUserHistory debe retornar asignación en fecha específica" name="AssignmentsService getUserHistory debe retornar asignación en fecha específica" time="0.012">
+      <failure>Error: expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+Expected: &quot;assignment.start_date &lt;= :date&quot;, Any&lt;Object&gt;
+
+Number of calls: 0
+    at Object.&lt;anonymous&gt; (/home/celis/Projects/visor360_3.0/services/orgStructure_service/src/modules/assignments/assignments.service.spec.ts:292:47)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)</failure>
+    </testcase>
+    <testcase classname="AssignmentsService getUnitAssignments debe retornar solo asignaciones activas por defecto" name="AssignmentsService getUnitAssignments debe retornar solo asignaciones activas por defecto" time="0.009">
+      <failure>Error: expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+Expected: &quot;assignment.unit_id = :unitId&quot;, {&quot;unitId&quot;: &quot;unit-uuid&quot;}
+
+Number of calls: 0
+    at Object.&lt;anonymous&gt; (/home/celis/Projects/visor360_3.0/services/orgStructure_service/src/modules/assignments/assignments.service.spec.ts:316:44)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)</failure>
+    </testcase>
+    <testcase classname="AssignmentsService getUnitAssignments debe retornar todas las asignaciones si activeOnly es false" name="AssignmentsService getUnitAssignments debe retornar todas las asignaciones si activeOnly es false" time="0.004">
+    </testcase>
+  </testsuite>
+  <testsuite name="UnitsService" errors="0" failures="1" skipped="0" timestamp="2025-12-01T14:22:01" time="13.309" tests="10">
+    <testcase classname="UnitsService should be defined" name="UnitsService should be defined" time="0.036">
+    </testcase>
+    <testcase classname="UnitsService createUnit debe crear una unidad con su primer registro de validez" name="UnitsService createUnit debe crear una unidad con su primer registro de validez" time="0.009">
+    </testcase>
+    <testcase classname="UnitsService createUnit debe lanzar ConflictException si el código ya existe" name="UnitsService createUnit debe lanzar ConflictException si el código ya existe" time="0.05">
+    </testcase>
+    <testcase classname="UnitsService createUnit debe lanzar NotFoundException si la unidad padre no existe" name="UnitsService createUnit debe lanzar NotFoundException si la unidad padre no existe" time="0.008">
+    </testcase>
+    <testcase classname="UnitsService renameUnit debe renombrar una unidad creando nueva validez" name="UnitsService renameUnit debe renombrar una unidad creando nueva validez" time="0.007">
+      <failure>TypeError: Cannot read properties of undefined (reading &apos;id&apos;)
+    at id (/home/celis/Projects/visor360_3.0/services/orgStructure_service/src/modules/units/units.service.ts:116:66)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at UnitsService.renameUnit (/home/celis/Projects/visor360_3.0/services/orgStructure_service/src/modules/units/units.service.ts:87:9)
+    at Object.&lt;anonymous&gt; (/home/celis/Projects/visor360_3.0/services/orgStructure_service/src/modules/units/units.service.spec.ts:157:13)</failure>
+    </testcase>
+    <testcase classname="UnitsService renameUnit debe lanzar NotFoundException si la unidad no existe" name="UnitsService renameUnit debe lanzar NotFoundException si la unidad no existe" time="0.009">
+    </testcase>
+    <testcase classname="UnitsService renameUnit debe lanzar ConflictException si no hay validez activa" name="UnitsService renameUnit debe lanzar ConflictException si no hay validez activa" time="0.005">
+    </testcase>
+    <testcase classname="UnitsService getUnitHistory debe retornar historial de validez ordenado por fecha" name="UnitsService getUnitHistory debe retornar historial de validez ordenado por fecha" time="0.005">
+    </testcase>
+    <testcase classname="UnitsService getUnitHistory debe lanzar NotFoundException si la unidad no existe" name="UnitsService getUnitHistory debe lanzar NotFoundException si la unidad no existe" time="0.007">
+    </testcase>
+    <testcase classname="UnitsService getUnitTree debe retornar árbol de unidades activas" name="UnitsService getUnitTree debe retornar árbol de unidades activas" time="0.016">
+    </testcase>
+  </testsuite>
+  <testsuite name="PositionsController" errors="0" failures="0" skipped="0" timestamp="2025-12-01T14:22:01" time="13.719" tests="6">
+    <testcase classname="PositionsController should be defined" name="PositionsController should be defined" time="0.059">
+    </testcase>
+    <testcase classname="PositionsController create debe crear un cargo funcional" name="PositionsController create debe crear un cargo funcional" time="0.008">
+    </testcase>
+    <testcase classname="PositionsController findAll debe retornar todos los cargos" name="PositionsController findAll debe retornar todos los cargos" time="0.006">
+    </testcase>
+    <testcase classname="PositionsController findOne debe retornar un cargo por ID" name="PositionsController findOne debe retornar un cargo por ID" time="0.007">
+    </testcase>
+    <testcase classname="PositionsController update debe actualizar un cargo" name="PositionsController update debe actualizar un cargo" time="0.007">
+    </testcase>
+    <testcase classname="PositionsController remove debe eliminar un cargo" name="PositionsController remove debe eliminar un cargo" time="0.005">
+    </testcase>
+  </testsuite>
+  <testsuite name="AssignmentsController" errors="0" failures="0" skipped="0" timestamp="2025-12-01T14:22:01" time="14.058" tests="9">
+    <testcase classname="AssignmentsController should be defined" name="AssignmentsController should be defined" time="0.035">
+    </testcase>
+    <testcase classname="AssignmentsController transferUser debe trasladar usuario exitosamente" name="AssignmentsController transferUser debe trasladar usuario exitosamente" time="0.008">
+    </testcase>
+    <testcase classname="AssignmentsController getCurrentContext debe retornar contexto actual del usuario" name="AssignmentsController getCurrentContext debe retornar contexto actual del usuario" time="0.005">
+    </testcase>
+    <testcase classname="AssignmentsController getCurrentContext debe retornar null si usuario no tiene asignación activa" name="AssignmentsController getCurrentContext debe retornar null si usuario no tiene asignación activa" time="0.005">
+    </testcase>
+    <testcase classname="AssignmentsController getUserHistory debe retornar historial completo sin fecha" name="AssignmentsController getUserHistory debe retornar historial completo sin fecha" time="0.006">
+    </testcase>
+    <testcase classname="AssignmentsController getUserHistory debe retornar historial en fecha específica" name="AssignmentsController getUserHistory debe retornar historial en fecha específica" time="0.004">
+    </testcase>
+    <testcase classname="AssignmentsController getUnitAssignments debe retornar solo asignaciones activas por defecto" name="AssignmentsController getUnitAssignments debe retornar solo asignaciones activas por defecto" time="0.004">
+    </testcase>
+    <testcase classname="AssignmentsController getUnitAssignments debe retornar solo asignaciones activas cuando activeOnly=true" name="AssignmentsController getUnitAssignments debe retornar solo asignaciones activas cuando activeOnly=true" time="0.004">
+    </testcase>
+    <testcase classname="AssignmentsController getUnitAssignments debe retornar todas las asignaciones cuando activeOnly=false" name="AssignmentsController getUnitAssignments debe retornar todas las asignaciones cuando activeOnly=false" time="0.006">
+    </testcase>
+  </testsuite>
+  <testsuite name="UnitsController" errors="0" failures="0" skipped="0" timestamp="2025-12-01T14:22:01" time="14.088" tests="7">
+    <testcase classname="UnitsController should be defined" name="UnitsController should be defined" time="0.046">
+    </testcase>
+    <testcase classname="UnitsController createUnit debe crear una unidad administrativa" name="UnitsController createUnit debe crear una unidad administrativa" time="0.009">
+    </testcase>
+    <testcase classname="UnitsController renameUnit debe renombrar una unidad" name="UnitsController renameUnit debe renombrar una unidad" time="0.004">
+    </testcase>
+    <testcase classname="UnitsController getUnitHistory debe retornar historial de la unidad" name="UnitsController getUnitHistory debe retornar historial de la unidad" time="0.003">
+    </testcase>
+    <testcase classname="UnitsController getUnitTree debe retornar árbol jerárquico de unidades" name="UnitsController getUnitTree debe retornar árbol jerárquico de unidades" time="0.007">
+    </testcase>
+    <testcase classname="UnitsController getUnitById debe retornar unidad por ID" name="UnitsController getUnitById debe retornar unidad por ID" time="0.01">
+    </testcase>
+    <testcase classname="UnitsController getAllUnits debe retornar todas las unidades" name="UnitsController getAllUnits debe retornar todas las unidades" time="0.009">
+    </testcase>
+  </testsuite>
+</testsuites>

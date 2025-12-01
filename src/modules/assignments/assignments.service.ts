@@ -1,6 +1,6 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, IsNull, DataSource, LessThanOrEqual, MoreThanOrEqual } from 'typeorm';
+import { Repository, IsNull, DataSource } from 'typeorm';
 import { UserPositionAssignment } from '../../entities/user-position-assignment.entity';
 import { UserReference } from '../../entities/user-reference.entity';
 import { AdministrativeUnit } from '../../entities/administrative-unit.entity';

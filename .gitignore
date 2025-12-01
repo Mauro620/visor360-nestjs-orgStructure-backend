@@ -6,6 +6,8 @@ dist/
 .env
 .env.local
 .env.*.local
+.env.example
+.env.example.local
 
 # IDE
 .idea/
@@ -28,3 +30,5 @@ yarn-error.log*
 # OS
 .DS_Store
 Thumbs.db
+
+.scannerwork
