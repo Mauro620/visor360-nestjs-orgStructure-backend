@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, IsNull, DataSource } from 'typeorm';
 import { AdministrativeUnit, UnitStatus } from '../../entities/administrative-unit.entity';
 import { UnitValidity } from '../../entities/unit-validity.entity';
+import { UserPositionAssignment } from '../../entities/user-position-assignment.entity';
 import { CreateUnitDto } from './dto/create-unit.dto';
 import { RenameUnitDto } from './dto/rename-unit.dto';
 
@@ -15,6 +16,8 @@ export class UnitsService {
         private readonly unitRepo: Repository<AdministrativeUnit>,
         @InjectRepository(UnitValidity)
         private readonly validityRepo: Repository<UnitValidity>,
+        @InjectRepository(UserPositionAssignment)
+        private readonly assignmentRepo: Repository<UserPositionAssignment>,
         private readonly dataSource: DataSource,
     ) { }
 
@@ -138,6 +141,54 @@ export class UnitsService {
             where: { unit_id: unitId },
             order: { start_date: 'DESC' },
         });
+    }
+
+    /**
+     * Cambiar estado de una unidad administrativa
+     */
+    async changeUnitStatus(unitId: string, dto: { status: UnitStatus }): Promise<void> {
+        this.logger.log(`Cambiando estado de unidad ${unitId} a ${dto.status}`);
+
+        const unit = await this.unitRepo.findOne({ where: { id: unitId } });
+        if (!unit) {
+            throw new NotFoundException(`Unidad con ID ${unitId} no encontrada`);
+        }
+
+        unit.status = dto.status;
+        await this.unitRepo.save(unit);
+    }
+
+    /**
+     * Obtener historial de jefaturas para una unidad
+     * Opcionalmente filtra por rango de fechas (start_date, end_date)
+     */
+    async getHeadsHistory(unitId: string, query: { start_date?: string; end_date?: string }) {
+        this.logger.log(`Consultando historial de jefes para unidad ${unitId}`);
+
+        const unit = await this.unitRepo.findOne({ where: { id: unitId } });
+        if (!unit) {
+            throw new NotFoundException(`Unidad con ID ${unitId} no encontrada`);
+        }
+
+        const qb = this.assignmentRepo.createQueryBuilder('a')
+            .leftJoinAndSelect('a.user', 'user')
+            .leftJoinAndSelect('a.position', 'position')
+            .where('a.unit_id = :unitId', { unitId })
+            .andWhere('a.is_unit_head = true');
+
+        if (query.start_date) {
+            const start = new Date(query.start_date);
+            qb.andWhere('(a.end_date IS NULL OR a.end_date >= :start)', { start });
+        }
+
+        if (query.end_date) {
+            const end = new Date(query.end_date);
+            qb.andWhere('a.start_date <= :end', { end });
+        }
+
+        qb.orderBy('a.start_date', 'DESC');
+
+        return await qb.getMany();
     }
 
     /**

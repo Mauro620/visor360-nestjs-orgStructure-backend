@@ -4,6 +4,7 @@ import { Repository } from 'typeorm';
 import { FunctionalRole } from '../../entities/functional-role.entity';
 import { UserFunctionalRole } from '../../entities/user-functional-role.entity';
 import { UserReference } from '../../entities/user-reference.entity';
+import { CreateFunctionalRoleDto } from './dto/create-functional-role.dto';
 
 @Injectable()
 export class FunctionalRolesService {
@@ -18,6 +19,17 @@ export class FunctionalRolesService {
 
     async findAll(): Promise<FunctionalRole[]> {
         return this.rolesRepository.find();
+    }
+
+    async createRole(dto: CreateFunctionalRoleDto): Promise<FunctionalRole> {
+        // Check uniqueness by name
+        const existing = await this.rolesRepository.findOne({ where: { name: dto.name } });
+        if (existing) {
+            throw new ConflictException(`Ya existe un rol funcional con nombre '${dto.name}'`);
+        }
+
+        const role = this.rolesRepository.create({ name: dto.name, description: dto.description });
+        return this.rolesRepository.save(role);
     }
 
     async assignRoleToUser(roleId: string, userId: string): Promise<UserFunctionalRole> {

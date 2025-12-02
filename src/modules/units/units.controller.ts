@@ -1,8 +1,10 @@
-import { Controller, Get, Post, Put, Body, Param, HttpCode, HttpStatus } from '@nestjs/common';
+import { Controller, Get, Post, Put, Body, Param, HttpCode, HttpStatus, Patch, Query } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
 import { UnitsService } from './units.service';
 import { CreateUnitDto } from './dto/create-unit.dto';
 import { RenameUnitDto } from './dto/rename-unit.dto';
+import { ChangeUnitStatusDto } from './dto/change-unit-status.dto';
+import { GetHeadsHistoryQueryDto } from './dto/get-heads-history-query.dto';
 
 @Controller('units')
 @ApiTags('Unidades Administrativas')
@@ -38,6 +40,17 @@ export class UnitsController {
         return { message: 'Unidad renombrada exitosamente' };
     }
 
+    @Patch(':id/status')
+    @HttpCode(HttpStatus.OK)
+    @ApiOperation({ summary: 'Cambiar estado de unidad administrativa' })
+    @ApiParam({ name: 'id', description: 'ID de la unidad administrativa' })
+    @ApiResponse({ status: 200, description: 'Estado actualizado exitosamente' })
+    @ApiResponse({ status: 404, description: 'Unidad no encontrada' })
+    async changeUnitStatus(@Param('id') id: string, @Body() dto: ChangeUnitStatusDto) {
+        await this.unitsService.changeUnitStatus(id, dto);
+        return { message: 'Estado de la unidad actualizado' };
+    }
+
     @Get(':id/history')
     @ApiOperation({
         summary: 'Obtener historial de nombres de unidad',
@@ -48,6 +61,14 @@ export class UnitsController {
     @ApiResponse({ status: 404, description: 'Unidad no encontrada' })
     async getUnitHistory(@Param('id') id: string) {
         return await this.unitsService.getUnitHistory(id);
+    }
+
+    @Get(':id/heads-history')
+    @ApiOperation({ summary: 'Obtener historial de jefes de una unidad' })
+    @ApiParam({ name: 'id', description: 'ID de la unidad administrativa' })
+    @ApiResponse({ status: 200, description: 'Historial de jefes obtenido' })
+    async getHeadsHistory(@Param('id') id: string, @Query() query: GetHeadsHistoryQueryDto) {
+        return await this.unitsService.getHeadsHistory(id, query);
     }
 
     @Get('tree')

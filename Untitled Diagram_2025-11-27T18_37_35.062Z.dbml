@@ -1,0 +1,100 @@
+Table dependency_type [headercolor: #175e7a] {
+	id integer [ pk, increment, unique ]
+	name varchar [ not null ]
+	description varchar
+	created_at timestamp [ default: `now()` ]
+}
+
+Table administrative_unit [headercolor: #175e7a] {
+	id integer [ pk, increment, unique ]
+	code varchar [ not null, note: 'Código único administrativo (Ej. 403001)' ]
+	current_name varchar [ not null ]
+	parent_unit_id integer [ note: 'FK a sí misma para la jerarquía padre/hijo' ]
+	dependency_type_id integer [ not null ]
+	status varchar [ not null, note: 'active, residual. Para la clasificación archivística.' ]
+	created_at timestamp [ default: `now()` ]
+}
+
+Table unit_validity [headercolor: #175e7a] {
+	id integer [ pk, increment, unique ]
+	unit_id integer [ not null ]
+	valid_name varchar [ not null, note: 'Nombre que la unidad tuvo durante el periodo' ]
+	start_date timestamp [ not null ]
+	end_date timestamp [ note: 'NULL si está vigente actualmente' ]
+	admin_act_source varchar [ note: 'Decreto o Resolución que originó el cambio' ]
+}
+
+Table functional_position [headercolor: #175e7a] {
+	id integer [ pk, increment, unique ]
+	name varchar [ not null ]
+	description varchar
+	salary_level varchar [ note: 'Nivel salarial o de contratación' ]
+}
+
+Table functional_role [headercolor: #175e7a] {
+	id integer [ pk, increment, unique ]
+	name varchar [ not null ]
+	description varchar [ note: 'Rol funcional dentro del SGDEA' ]
+	created_at timestamp [ default: `now()` ]
+}
+
+Table user_reference [headercolor: #175e7a] {
+	user_id integer [ pk, not null, unique, note: 'PK/FK al users.id del Service-Auth' ]
+	admin_status varchar [ not null, note: 'Estado administrativo: active, license, retired' ]
+	last_sync_at timestamp [ note: 'Fecha de la última consulta al Service-Auth o GIA/LDAP' ]
+}
+
+Table user_position_assignment [headercolor: #175e7a] {
+	id integer [ pk, increment, unique ]
+	user_id integer [ not null ]
+	unit_id integer [ not null ]
+	position_id integer [ not null ]
+	start_date timestamp [ not null ]
+	end_date timestamp [ note: 'NULL si el usuario sigue en esta asignación' ]
+	is_unit_head boolean [ not null, default: false, note: 'Indica si es Jefe para flujos de aprobación' ]
+
+	indexes {
+		(unit_id, start_date, end_date) [ name: 'user_position_assignment_index_0' ]
+	}
+}
+
+Table user_functional_role [headercolor: #175e7a] {
+	user_id integer [ not null ]
+	role_id integer [ not null ]
+
+	indexes {
+		(user_id, role_id) [ name: 'user_functional_role_index_1' ]
+	}
+}
+
+Ref fk_administrative_unit_parent_unit_id_administrative_unit {
+	administrative_unit.parent_unit_id > administrative_unit.id [ delete: no action, update: no action ]
+}
+
+Ref fk_administrative_unit_dependency_type_id_dependency_type {
+	administrative_unit.dependency_type_id > dependency_type.id [ delete: no action, update: no action ]
+}
+
+Ref fk_unit_validity_unit_id_administrative_unit {
+	unit_validity.unit_id > administrative_unit.id [ delete: no action, update: no action ]
+}
+
+Ref fk_user_position_assignment_user_id_user_reference {
+	user_position_assignment.user_id > user_reference.user_id [ delete: no action, update: no action ]
+}
+
+Ref fk_user_position_assignment_unit_id_administrative_unit {
+	user_position_assignment.unit_id > administrative_unit.id [ delete: no action, update: no action ]
+}
+
+Ref fk_user_position_assignment_position_id_functional_position {
+	user_position_assignment.position_id > functional_position.id [ delete: no action, update: no action ]
+}
+
+Ref fk_user_functional_role_user_id_user_reference {
+	user_functional_role.user_id > user_reference.user_id [ delete: no action, update: no action ]
+}
+
+Ref fk_user_functional_role_role_id_functional_role {
+	user_functional_role.role_id > functional_role.id [ delete: no action, update: no action ]
+}
