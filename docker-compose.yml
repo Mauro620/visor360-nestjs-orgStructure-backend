@@ -14,8 +14,10 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres_dev_password
       POSTGRES_INITDB_ARGS: "--encoding=UTF8"
+    # Exponer Postgres en 5433 en el host para evitar conflicto con un
+    # Postgres local ya corriendo en 5432
     ports:
-      - "5432:5432"
+      - "5435"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
